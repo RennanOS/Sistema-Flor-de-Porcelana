@@ -1,0 +1,50 @@
+{
+  "name": "flor-de-porcelana",
+  "version": "1.2.4",
+  "private": true,
+  "description": "Gestão local da loja Flor de Porcelana",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:win32": "electron-builder --win nsis --ia32",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "br.com.flordeporcelana.gestao",
+    "productName": "Flor de Porcelana",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.cjs",
+      "README.md",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Flor-de-Porcelana-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Flor de Porcelana"
+    }
+  }
+}
+
+
+
+
+
